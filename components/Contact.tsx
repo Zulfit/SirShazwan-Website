@@ -15,6 +15,62 @@ export function Contact() {
               {contact.heading}
             </h2>
             <p className="mt-4 max-w-xl text-muted">{contact.blurb}</p>
+            <div className="mt-8">
+              <h3 className="text-xs uppercase tracking-wider text-gold">
+                {contact.rates.heading}
+              </h3>
+              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+                {contact.rates.items.map((rate) => (
+                  <div
+                    key={rate.subject}
+                    className="flex flex-col rounded-2xl border border-line bg-paper p-5"
+                  >
+                    <h4 className="font-serif text-xl text-navy">{rate.subject}</h4>
+                    <p className="mt-1 text-sm text-muted">{rate.format}</p>
+                    <dl className="mt-auto divide-y divide-line pt-3">
+                      {rate.prices.map((price) => (
+                        <div
+                          key={price.mode}
+                          className="flex items-baseline justify-between gap-3 py-2.5 last:pb-0"
+                        >
+                          <dt className="text-sm text-ink">{price.mode}</dt>
+                          <dd className="whitespace-nowrap text-sm text-muted">
+                            <span className="font-serif text-lg text-navy">
+                              RM {price.perHour}
+                            </span>
+                            /hour
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div>
+            <dl className="space-y-5 text-sm">
+              <div>
+                <dt className="text-xs uppercase tracking-wider text-gold">WhatsApp</dt>
+                <dd className="mt-1 text-navy">{contact.whatsappDisplay}</dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-wider text-gold">Email</dt>
+                <dd className="mt-1">
+                  <a className="text-navy hover:text-gold" href={`mailto:${contact.email}`}>
+                    {contact.email}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-wider text-gold">Area</dt>
+                <dd className="mt-1 text-navy">{contact.area}</dd>
+              </div>
+              <div>
+                <dt className="text-xs uppercase tracking-wider text-gold">Hours</dt>
+                <dd className="mt-1 text-navy">{contact.hours}</dd>
+              </div>
+            </dl>
             <a
               href={wa}
               target="_blank"
@@ -25,28 +81,6 @@ export function Contact() {
               Message on WhatsApp
             </a>
           </div>
-          <dl className="space-y-5 text-sm">
-            <div>
-              <dt className="text-xs uppercase tracking-wider text-gold">WhatsApp</dt>
-              <dd className="mt-1 text-navy">{contact.whatsappDisplay}</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wider text-gold">Email</dt>
-              <dd className="mt-1">
-                <a className="text-navy hover:text-gold" href={`mailto:${contact.email}`}>
-                  {contact.email}
-                </a>
-              </dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wider text-gold">Area</dt>
-              <dd className="mt-1 text-navy">{contact.area}</dd>
-            </div>
-            <div>
-              <dt className="text-xs uppercase tracking-wider text-gold">Hours</dt>
-              <dd className="mt-1 text-navy">{contact.hours}</dd>
-            </div>
-          </dl>
         </div>
       </div>
     </section>

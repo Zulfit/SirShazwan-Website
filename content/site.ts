@@ -219,6 +219,27 @@ export const site = {
     heading: "Book a trial lesson",
     blurb:
       "Tell me the year, subject (Math or Add Math), and whether you prefer face-to-face or online. I will reply on WhatsApp with available slots.",
+    rates: {
+      heading: "Class rates",
+      items: [
+        {
+          subject: "Add Math",
+          format: "One-to-one",
+          prices: [
+            { mode: "Face-to-face", perHour: 60 },
+            { mode: "Online", perHour: 50 },
+          ],
+        },
+        {
+          subject: "Math",
+          format: "One-to-one",
+          prices: [
+            { mode: "Face-to-face", perHour: 50 },
+            { mode: "Online", perHour: 40 },
+          ],
+        },
+      ],
+    },
     whatsapp: "601172284377",
     whatsappDisplay: "+60 11-7228 4377",
     whatsappMessage:
